@@ -141,6 +141,56 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   section{padding:34px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Certificates gallery + responsive hardening */
+img{max-width:100%;height:auto}
+.pub-link{color:inherit;text-decoration:none}
+.pub-link:hover,.pub-link:focus-visible{text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.cert-intro{color:var(--muted);max-width:760px;margin:10px 0 0}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.cert-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.cert-card a.thumb{display:block;background:var(--surface2);aspect-ratio:4/3;overflow:hidden}
+.cert-card a.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.cert-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cert-date{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.cert-body h3{font-size:17px;line-height:1.3}
+.cert-org{color:var(--muted);font-size:14px;margin:0}
+.cert-actions{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.cert-btn{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+@media(prefers-color-scheme:dark){.cert-btn{color:#0e1510}}
+.cert-note{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border-radius:10px;background:var(--goldbg);color:var(--gold);font-weight:700;font-size:13.5px}
+.cert-list{margin-top:28px;border-top:1px solid var(--line)}
+.cert-list li{padding:12px 0;border-bottom:1px solid var(--line)}
+/* Tablet */
+@media(max-width:980px){
+ .cert-grid{grid-template-columns:repeat(2,1fr)}
+ .ids{grid-template-columns:repeat(2,1fr)}
+ .hero-inner{grid-template-columns:140px 1fr;gap:24px}
+ .avatar-photo{width:140px;height:140px}
+}
+/* Mobile */
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .cert-grid{grid-template-columns:1fr}
+ .ids{grid-template-columns:1fr}
+ .hero-inner{grid-template-columns:1fr}
+ .avatar-photo{width:124px;height:124px}
+ .hero-links .btn{flex:1 1 42%;justify-content:center;text-align:center}
+ .pub{grid-template-columns:48px 1fr;gap:10px}
+ .profile{padding:14px}
+ .outreach{padding:22px}
+ h1{overflow-wrap:break-word}
+}
+/* Small phones / landscape short screens */
+@media(max-width:380px){
+ .hero-links .btn{flex-basis:100%}
+ .chip{font-size:13px}
+ .pub{grid-template-columns:1fr}
+ .pub .year{font-size:18px}
+}
+/* Large desktop */
+@media(min-width:1400px){.wrap{max-width:1180px}}
+@media print{.cert-actions,.hero-links{display:none}.cert-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -201,14 +251,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="eyebrow">Selected work</p>
     <h2 id="pub-h">Publications</h2>
     <ol class="pub-list">
-      <li class="pub"><div class="year">2026</div><div><h3>Enhancing Drought Resilience and Yield of Maize through Foliar Application of Vermicompost Derived Bio-Liquids</h3><p class="meta">Jammu Kashmir Journal of Agriculture · Journal article</p></div></li>
-      <li class="pub"><div class="year">2023</div><div><h3>Variation in Soil C and P Fractions Associated with Microbial Biomass</h3><p class="meta">Journal article · Soil carbon &amp; phosphorus</p></div></li>
-      <li class="pub"><div class="year">2023</div><div><h3>Value-Added Fertilizers Enhanced Growth, Yield and Nutrient Use Efficiency through Reduced Ammonia Volatilization Losses under Maize–Rice Cropping Cultivation</h3><p class="meta">Sustainability · Journal article</p></div></li>
-      <li class="pub"><div class="year">2023</div><div><h3>Growth, Yield, and Agronomic Use Efficiency of Delayed Sown Wheat</h3><p class="meta">Journal article · Wheat agronomy</p></div></li>
-      <li class="pub"><div class="year">2022</div><div><h3>Efficacy of Different Endophytic Bacterial Strains in Enhancing Growth, Yield and Nutrient Content of <i>Linum usitatissimum</i></h3><p class="meta">Journal article · Bio-inoculants</p></div></li>
-      <li class="pub"><div class="year">2022</div><div><h3>Simulating the Growth and Yield of Peanut Cultivars Using CROPGRO-Peanut DSSAT</h3><p class="meta">Journal article · Crop modelling (DSSAT)</p></div></li>
-      <li class="pub"><div class="year">2022</div><div><h3>Social Distancing and Quarantine as COVID-19 Control Remedy<span class="tag">Book chapter</span></h3><p class="meta">Book chapter</p></div></li>
-      <li class="pub"><div class="year">2021</div><div><h3>Understanding Agricultural Systems Modeling: A Review</h3><p class="meta">Review article · Agricultural systems modelling</p></div></li>
+      <li class="pub"><div class="year">2026</div><div><h3><a class="pub-link" href="https://doi.org/10.56810/jkjagri.006.03.0448" target="_blank" rel="noopener">Enhancing Drought Resilience and Yield of Maize through Foliar Application of Vermicompost Derived Bio-Liquids <span aria-hidden="true">↗</span></a></h3><p class="meta">Jammu Kashmir Journal of Agriculture · Journal article</p></div></li>
+      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.1007/s42729-023-01511-0" target="_blank" rel="noopener">Variation in Soil C and P Fractions Associated with Microbial Biomass <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Soil carbon &amp; phosphorus</p></div></li>
+      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.3390/su15032021" target="_blank" rel="noopener">Value-Added Fertilizers Enhanced Growth, Yield and Nutrient Use Efficiency through Reduced Ammonia Volatilization Losses under Maize–Rice Cropping Cultivation <span aria-hidden="true">↗</span></a></h3><p class="meta">Sustainability · Journal article</p></div></li>
+      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.3390/agronomy13071830" target="_blank" rel="noopener">Growth, Yield, and Agronomic Use Efficiency of Delayed Sown Wheat <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Wheat agronomy</p></div></li>
+      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.1007/s42729-022-01035-z" target="_blank" rel="noopener">Efficacy of Different Endophytic Bacterial Strains in Enhancing Growth, Yield and Nutrient Content of <i>Linum usitatissimum</i> <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Bio-inoculants</p></div></li>
+      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.30848/pjb2022-3(40)" target="_blank" rel="noopener">Simulating the Growth and Yield of Peanut Cultivars Using CROPGRO-Peanut DSSAT <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Crop modelling (DSSAT)</p></div></li>
+      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.1201/9781003283607-7" target="_blank" rel="noopener">Social Distancing and Quarantine as COVID-19 Control Remedy<span class="tag">Book chapter</span> <span aria-hidden="true">↗</span></a></h3><p class="meta">Book chapter</p></div></li>
+      <li class="pub"><div class="year">2021</div><div><h3><a class="pub-link" href="https://doi.org/10.30534/ijatcse/2021/1061032021" target="_blank" rel="noopener">Understanding Agricultural Systems Modeling: A Review <span aria-hidden="true">↗</span></a></h3><p class="meta">Review article · Agricultural systems modelling</p></div></li>
     </ol>
     <p style="color:var(--muted);margin-top:18px">Full citation record on <a href="https://scholar.google.com/citations?user=18ga8CQAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5167-4441" target="_blank" rel="noopener">ORCID</a>.</p>
   </div>
@@ -239,24 +289,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section id="certificates" aria-labelledby="cert-h" style="padding-top:8px">
   <div class="wrap">
+    <p class="eyebrow">Seminars · Webinars · Training</p>
     <h2 id="cert-h">Certificates, Seminars &amp; Training</h2>
-    <ul>
-      <li><b>15 Dec 2026</b> — International Seminar: Development and Commercialization of Biofortified Crops, Wheat Research Institute, AARI Faisalabad</li>
-      <li><b>22 Sep 2026</b> — Ethics, Integrity and Digital Transformation: Navigating Research in the AI Age, Elsevier / HEC Pakistan</li>
-      <li><b>19 Aug 2026</b> — Sisal Natural Fiber: An Eco-friendly Option for Marginal Lands, Pakistan Society of Agronomy</li>
-      <li><b>20 Jul 2026</b> — The Author's Journey: From Manuscript to Global Market, Elsevier / HEC Pakistan</li>
-      <li><b>15 Jul 2026</b> — Getting Published: Best Practices in Scholarly Publishing and Editorial Workflows, Asian Council of Science Editors</li>
-      <li><b>6 Jul 2026</b> — Strengthening Academic Integrity and Plagiarism Prevention in the Age of AI, Compilatio</li>
-      <li><b>11 Jun 2026</b> — Enabling a Perfect Research Ecosystem with Elsevier's ScienceDirect, Elsevier / HEC Pakistan</li>
-      <li><b>19 Feb 2026</b> — Find What Matters: Powerful Searching on the Web of Science Platform, Clarivate</li>
-      <li><b>Dec 2025</b> — 5th International Electronic Conference on Agronomy (IECAG 2025), MDPI</li>
-      <li><b>6 Aug 2024</b> — Sustainable Nitrogen Management and Launch of Pakistan Nitrogen Policy Report, South Asia Nitrogen Hub / HEC</li>
-      <li><b>29 Jan 2022</b> — Certificate of Attendance, 9th Global Teacher's Club Gathering: Reading Project aligned with Positive Psychology</li>
-      <li><b>15 Jul 2021</b> — Seminar Certificate, Islamia University of Bahawalpur</li>
-      <li><b>5 Nov 2020</b> — Trash to Treasure: Managing Crop Residues into Winning Investment, Bihar Agricultural University</li>
-      <li><b>22 Sep 2020</b> — Training Webinar Certificate (CDP), Arboricultural Association</li>
-      <li><b>9 Jul 2020</b> — Ensuring Food Security &amp; Sustainability: Innovation and Business Opportunities of Agriculture in SMEs, Annual Investment Meeting</li>
-      <li><b>Jun 2020</b> — How to Identify and Handle Plant Nutrient Deficiencies, Part A Macro Elements and Part 2 Micro Elements, Haifa Group</li>
+    <p class="cert-intro">Tap any certificate to open the full document. Previews open on mobile, tablet, laptop and desktop.</p>
+    <div class="cert-grid">
+<article class="cert-card"><a class="thumb" href="certificates/2026-12-15-biofortified-crops-seminar.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2026-12-15-biofortified-crops-seminar.jpg" alt="Certificate preview: Development and Commercialization of Biofortified Crops" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">15 Dec 2026</div><h3>Development and Commercialization of Biofortified Crops</h3><p class="cert-org">Wheat Research Institute, AARI Faisalabad</p><div class="cert-actions"><a class="cert-btn" href="certificates/2026-12-15-biofortified-crops-seminar.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2026-09-22-ethics-integrity-digital-transformation-elsevier-hec.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2026-09-22-ethics-integrity-digital-transformation-elsevier-hec.jpg" alt="Certificate preview: Ethics, Integrity and Digital Transformation: Navigating Research in the AI Age" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">22 Sep 2026</div><h3>Ethics, Integrity and Digital Transformation: Navigating Research in the AI Age</h3><p class="cert-org">Elsevier / HEC Pakistan</p><div class="cert-actions"><a class="cert-btn" href="certificates/2026-09-22-ethics-integrity-digital-transformation-elsevier-hec.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2026-08-19-sisal-natural-fiber-psa.jpg" target="_blank" rel="noopener"><img src="certificates/thumbs/2026-08-19-sisal-natural-fiber-psa.jpg" alt="Certificate preview: Sisal Natural Fiber: An Eco-friendly Option for Marginal Lands" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">19 Aug 2026</div><h3>Sisal Natural Fiber: An Eco-friendly Option for Marginal Lands</h3><p class="cert-org">Pakistan Society of Agronomy</p><div class="cert-actions"><a class="cert-btn" href="certificates/2026-08-19-sisal-natural-fiber-psa.jpg" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2026-07-06-academic-integrity-compilatio.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2026-07-06-academic-integrity-compilatio.jpg" alt="Certificate preview: Strengthening Academic Integrity and Plagiarism Prevention in the Age of AI" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">6 Jul 2026</div><h3>Strengthening Academic Integrity and Plagiarism Prevention in the Age of AI</h3><p class="cert-org">Compilatio</p><div class="cert-actions"><a class="cert-btn" href="certificates/2026-07-06-academic-integrity-compilatio.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2026-02-19-web-of-science-clarivate.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2026-02-19-web-of-science-clarivate.jpg" alt="Certificate preview: Find What Matters: Powerful Searching on the Web of Science Platform" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">19 Feb 2026</div><h3>Find What Matters: Powerful Searching on the Web of Science Platform</h3><p class="cert-org">Clarivate</p><div class="cert-actions"><a class="cert-btn" href="certificates/2026-02-19-web-of-science-clarivate.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2022-01-29-global-teachers-club-gathering.png" target="_blank" rel="noopener"><img src="certificates/thumbs/2022-01-29-global-teachers-club-gathering.jpg" alt="Certificate preview: 9th Global Teacher's Club Gathering: Reading Project aligned with Positive Psychology" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">29 Jan 2022</div><h3>9th Global Teacher's Club Gathering: Reading Project aligned with Positive Psychology</h3><p class="cert-org">Global Teacher's Club</p><div class="cert-actions"><a class="cert-btn" href="certificates/2022-01-29-global-teachers-club-gathering.png" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><div class="cert-body"><div class="cert-date">5 Nov 2020</div><h3>Trash to Treasure: Managing Crop Residues into Winning Investment</h3><p class="cert-org">Bihar Agricultural University</p><div class="cert-actions"><a class="cert-btn" href="certificates/2020-11-05-trash-to-treasure-bihar.html" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2020-09-22-arboricultural-association-cdp.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2020-09-22-arboricultural-association-cdp.jpg" alt="Certificate preview: Training Webinar Certificate (CDP)" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">22 Sep 2020</div><h3>Training Webinar Certificate (CDP)</h3><p class="cert-org">Arboricultural Association</p><div class="cert-actions"><a class="cert-btn" href="certificates/2020-09-22-arboricultural-association-cdp.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2020-06-18-haifa-plant-nutrient-deficiencies-macro.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2020-06-18-haifa-plant-nutrient-deficiencies-macro.jpg" alt="Certificate preview: How to Identify and Handle Plant Nutrient Deficiencies — Part A: Macro Elements" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">18 Jun 2020</div><h3>How to Identify and Handle Plant Nutrient Deficiencies — Part A: Macro Elements</h3><p class="cert-org">Haifa Group</p><div class="cert-actions"><a class="cert-btn" href="certificates/2020-06-18-haifa-plant-nutrient-deficiencies-macro.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+<article class="cert-card"><a class="thumb" href="certificates/2020-06-26-haifa-plant-nutrient-deficiencies-micro.pdf" target="_blank" rel="noopener"><img src="certificates/thumbs/2020-06-26-haifa-plant-nutrient-deficiencies-micro.jpg" alt="Certificate preview: How to Identify and Handle Plant Nutrient Deficiencies — Part 2: Micro Elements" loading="lazy" width="640" height="453"></a><div class="cert-body"><div class="cert-date">26 Jun 2020</div><h3>How to Identify and Handle Plant Nutrient Deficiencies — Part 2: Micro Elements</h3><p class="cert-org">Haifa Group</p><div class="cert-actions"><a class="cert-btn" href="certificates/2020-06-26-haifa-plant-nutrient-deficiencies-micro.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></article>
+    </div>
+    <h3 class="subhead">Also attended</h3>
+    <ul class="cert-list">
+<li><b>20 Jul 2026</b> — The Author's Journey: From Manuscript to Global Market<br><span style="color:var(--muted)">Elsevier / HEC Pakistan — certificate claimable via Elsevier Researcher Academy (attendance email on file)</span></li><li><b>15 Jul 2026</b> — Getting Published: Best Practices in Scholarly Publishing and Editorial Workflows<br><span style="color:var(--muted)">Asian Council of Science Editors — attendance email on file, no certificate attached</span></li><li><b>11 Jun 2026</b> — Enabling a Perfect Research Ecosystem with Elsevier's ScienceDirect<br><span style="color:var(--muted)">Elsevier / HEC Pakistan — certificate claimable via Elsevier Researcher Academy (attendance email on file)</span></li><li><b>Dec 2025</b> — 5th International Electronic Conference on Agronomy (IECAG 2025)<br><span style="color:var(--muted)">MDPI — participation thank-you email on file, no certificate attached</span></li><li><b>6 Aug 2024</b> — Sustainable Nitrogen Management and Launch of Pakistan Nitrogen Policy Report<br><span style="color:var(--muted)">South Asia Nitrogen Hub / HEC — attendance/recording email on file, no certificate attached</span></li><li><b>15 Jul 2021</b> — Seminar Certificate<br><span style="color:var(--muted)">Islamia University of Bahawalpur — certificate shared via Google Drive folder link in email, not attached</span></li><li><b>9 Jul 2020</b> — Ensuring Food Security & Sustainability: Innovation and Business Opportunities of Agriculture in SMEs<br><span style="color:var(--muted)">Annual Investment Meeting — thank-you-for-attending email on file, no certificate attached</span></li>
     </ul>
   </div>
 </section>
