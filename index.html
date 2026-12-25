@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-3J0pN8eYCeLIZLRUdnaO9Yctkv2CrFET53PpCN4Q1wk=' 'sha256-PDEuRq5PjDFHMvDnuc4gpydfMJ6EtlNXH2On/vY5s60='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-elem 'sha256-mMxl6X6zVdqdCcIuzPBQYHeQNAjjVMgdIjJ5fF+Ea84=' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src https://formsubmit.co; form-action 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-3J0pN8eYCeLIZLRUdnaO9Yctkv2CrFET53PpCN4Q1wk=' 'sha256-ed8PimT15E0iX0B52OCWbokO46Xy/ut14zEA0UhdSxw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-elem 'sha256-mMxl6X6zVdqdCcIuzPBQYHeQNAjjVMgdIjJ5fF+Ea84=' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src https://formsubmit.co; form-action 'self'; media-src 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -476,7 +476,8 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     status.className='form-status';status.textContent='';
     if(sending)return;
     if(form.querySelector('[name="_honey"]').value){form.reset();show('success','Thank you — your message has been sent.');return;}
-    if(Date.now()-lastSent<30000||sendCount>=3){show('error','Please wait a moment before sending another message.');return;}
+    if(lastSent&&Date.now()-lastSent<30000){show('error','Please wait a moment before sending another message.');return;}
+    if(sendCount>=3){show('error','You have sent several messages in this session. Please email me directly if you need to add anything.');return;}
     var name=clean(document.getElementById('contact-name').value,80);
     var email=clean(document.getElementById('contact-email').value,120).toLowerCase();
     var subject=clean(document.getElementById('contact-subject').value,150);
@@ -492,7 +493,7 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.insertBefore(spin,label);
     label.textContent='Sending…';
     fetch('https://formsubmit.co/ajax/'+emailAddress,{
-      method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+      method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'strict-origin-when-cross-origin',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:name,email:email,_subject:'Website contact: '+subject,_replyto:email,_template:'table',message:message,_honey:''})
     }).then(function(res){
