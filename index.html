@@ -191,9 +191,39 @@ img{max-width:100%;height:auto}
 /* Large desktop */
 @media(min-width:1400px){.wrap{max-width:1180px}}
 @media print{.cert-actions,.hero-links{display:none}.cert-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Clean academic homepage + contact (25 Dec 2026) */
+.topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px}
+.topnav .brand{font-family:"Newsreader",Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topnav nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+.topnav nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:15px}
+.topnav nav a:hover,.topnav nav a:focus-visible{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--bg)}
+.hero .rows{display:none}
+.hero-inner{max-width:980px;padding:64px 20px 52px;grid-template-columns:190px 1fr;gap:42px}
+.avatar-photo{width:190px;height:190px;border-radius:22px}
+.bio{font-size:19px;line-height:1.65;max-width:760px}
+.bio + .bio{margin-top:14px;font-size:17.5px;color:var(--muted)}
+.bio strong{color:var(--ink)}
+.contact-grid{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:34px;align-items:start;margin-top:24px}
+.contact-card,.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px}
+.contact-card p{color:var(--muted)}
+.contact-form{display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}
+.field label{font-weight:700}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;padding:12px 14px}
+.field textarea{min-height:150px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:3px solid color-mix(in srgb,var(--green2) 35%,transparent);border-color:var(--green2)}
+.form-note{color:var(--muted);font-size:14.5px;margin:0}
+.contact-form .btn{justify-content:center;cursor:pointer;font:inherit}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}.hero-inner{grid-template-columns:150px 1fr;gap:26px;padding-top:44px}.avatar-photo{width:150px;height:150px}}
+@media(max-width:640px){.topnav .wrap{align-items:flex-start;flex-direction:column;padding-top:12px;padding-bottom:12px;gap:6px}.topnav nav{justify-content:flex-start;gap:14px}.hero-inner{grid-template-columns:1fr;padding:38px 16px 42px}.avatar-photo{width:132px;height:132px}.form-row{grid-template-columns:1fr}.contact-card,.contact-form{padding:20px}}
 </style>
 </head>
-<body>
+<body id="top">
+<div class="topnav"><div class="wrap"><a class="brand" href="#top">Adeel Ahmad</a><nav aria-label="Main navigation"><a href="#publications">Publications</a><a href="#profiles">Profiles</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav></div></div>
 
 <header class="hero">
   <svg class="rows" viewBox="0 0 560 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" style="color:var(--green2)"><path d="M-20 290 Q280 190 580 290" opacity=".25"/><path d="M-20 250 Q280 150 580 250" opacity=".35"/><path d="M-20 210 Q280 110 580 210" opacity=".45"/><path d="M-20 170 Q280 70 580 170" opacity=".55"/><path d="M-20 130 Q280 30 580 130" opacity=".65"/></g></svg>
@@ -204,7 +234,8 @@ img{max-width:100%;height:auto}
       <h1>Adeel Ahmad</h1>
       <p class="role">Scientific Officer (Agronomy)</p>
       <p class="affil">Agronomic Research Station, Farooqabad · Ayub Agricultural Research Institute, Faisalabad</p>
-      <p class="bio">Adeel Ahmad is a Scientific Officer (Agronomy) at the Agronomic Research Station, Farooqabad, Ayub Agricultural Research Institute, Faisalabad, Pakistan. His research covers soil science, crop modelling, remote sensing and sustainable crop production, with a focus on wheat and rice systems in Punjab.</p>
+      <p class="bio">I am a <strong>Scientific Officer (Agronomy)</strong> at the Agronomic Research Station, Farooqabad, Ayub Agricultural Research Institute (AARI), Faisalabad. My research focuses on <strong>crop modelling, climate change adaptation and soil science</strong>, using tools such as DSSAT, AquaCrop and remote sensing to improve water and nutrient management in wheat and rice systems in Punjab, Pakistan.</p>
+      <p class="bio">I hold an MSc (Hons) in Agronomy from the University of Agriculture Faisalabad. My work also spans soil microbiology, bio-inoculants, residue management and sustainable crop production. You can explore my <a href="#publications">publications</a> and <a href="#profiles">research profiles</a> below, or <a href="#contact">send me a note</a> about research and collaboration.</p>
       <div class="chips" aria-label="Research interests">
         <span class="chip">Soil science</span><span class="chip">Agronomy</span><span class="chip">Crop modelling</span>
         <span class="chip">Remote sensing</span><span class="chip">Climate change</span>
@@ -213,14 +244,34 @@ img{max-width:100%;height:auto}
         <a class="btn primary" href="https://scholar.google.com/citations?user=18ga8CQAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
         <a class="btn ghost" href="https://orcid.org/0000-0001-5167-4441" target="_blank" rel="noopener">ORCID</a>
         <a class="btn ghost" href="#publications">Publications</a>
-        <a class="btn ghost" href="#profiles">All profiles</a>
+        <a class="btn ghost" href="https://www.researchgate.net/profile/Adeel-Ahmad-43" target="_blank" rel="noopener">ResearchGate</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/adeel-ahmad772/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="#contact">Contact</a>
       </div>
     </div>
   </div>
 </header>
 
 <main>
-<section aria-labelledby="ids-h">
+<section id="publications" aria-labelledby="pub-h" >
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2 id="pub-h">Publications</h2>
+    <ol class="pub-list">
+      <li class="pub"><div class="year">2026</div><div><h3><a class="pub-link" href="https://doi.org/10.56810/jkjagri.006.03.0448" target="_blank" rel="noopener">Enhancing Drought Resilience and Yield of Maize through Foliar Application of Vermicompost Derived Bio-Liquids <span aria-hidden="true">↗</span></a></h3><p class="meta">Jammu Kashmir Journal of Agriculture · Journal article</p></div></li>
+      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.1007/s42729-023-01511-0" target="_blank" rel="noopener">Variation in Soil C and P Fractions Associated with Microbial Biomass <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Soil carbon &amp; phosphorus</p></div></li>
+      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.3390/su15032021" target="_blank" rel="noopener">Value-Added Fertilizers Enhanced Growth, Yield and Nutrient Use Efficiency through Reduced Ammonia Volatilization Losses under Maize–Rice Cropping Cultivation <span aria-hidden="true">↗</span></a></h3><p class="meta">Sustainability · Journal article</p></div></li>
+      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.3390/agronomy13071830" target="_blank" rel="noopener">Growth, Yield, and Agronomic Use Efficiency of Delayed Sown Wheat <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Wheat agronomy</p></div></li>
+      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.1007/s42729-022-01035-z" target="_blank" rel="noopener">Efficacy of Different Endophytic Bacterial Strains in Enhancing Growth, Yield and Nutrient Content of <i>Linum usitatissimum</i> <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Bio-inoculants</p></div></li>
+      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.30848/pjb2022-3(40)" target="_blank" rel="noopener">Simulating the Growth and Yield of Peanut Cultivars Using CROPGRO-Peanut DSSAT <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Crop modelling (DSSAT)</p></div></li>
+      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.1201/9781003283607-7" target="_blank" rel="noopener">Social Distancing and Quarantine as COVID-19 Control Remedy<span class="tag">Book chapter</span> <span aria-hidden="true">↗</span></a></h3><p class="meta">Book chapter</p></div></li>
+      <li class="pub"><div class="year">2021</div><div><h3><a class="pub-link" href="https://doi.org/10.30534/ijatcse/2021/1061032021" target="_blank" rel="noopener">Understanding Agricultural Systems Modeling: A Review <span aria-hidden="true">↗</span></a></h3><p class="meta">Review article · Agricultural systems modelling</p></div></li>
+    </ol>
+    <p style="color:var(--muted);margin-top:18px">Full citation record on <a href="https://scholar.google.com/citations?user=18ga8CQAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5167-4441" target="_blank" rel="noopener">ORCID</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="ids-h" style="padding-top:8px">
   <div class="wrap">
     <p class="eyebrow">Researcher identifiers</p>
     <h2 id="ids-h">Verified IDs</h2>
@@ -243,24 +294,6 @@ img{max-width:100%;height:auto}
         <button class="copy-btn" data-copy="AFS-1387-2022">Copy</button>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="publications" aria-labelledby="pub-h" style="padding-top:8px">
-  <div class="wrap">
-    <p class="eyebrow">Selected work</p>
-    <h2 id="pub-h">Publications</h2>
-    <ol class="pub-list">
-      <li class="pub"><div class="year">2026</div><div><h3><a class="pub-link" href="https://doi.org/10.56810/jkjagri.006.03.0448" target="_blank" rel="noopener">Enhancing Drought Resilience and Yield of Maize through Foliar Application of Vermicompost Derived Bio-Liquids <span aria-hidden="true">↗</span></a></h3><p class="meta">Jammu Kashmir Journal of Agriculture · Journal article</p></div></li>
-      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.1007/s42729-023-01511-0" target="_blank" rel="noopener">Variation in Soil C and P Fractions Associated with Microbial Biomass <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Soil carbon &amp; phosphorus</p></div></li>
-      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.3390/su15032021" target="_blank" rel="noopener">Value-Added Fertilizers Enhanced Growth, Yield and Nutrient Use Efficiency through Reduced Ammonia Volatilization Losses under Maize–Rice Cropping Cultivation <span aria-hidden="true">↗</span></a></h3><p class="meta">Sustainability · Journal article</p></div></li>
-      <li class="pub"><div class="year">2023</div><div><h3><a class="pub-link" href="https://doi.org/10.3390/agronomy13071830" target="_blank" rel="noopener">Growth, Yield, and Agronomic Use Efficiency of Delayed Sown Wheat <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Wheat agronomy</p></div></li>
-      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.1007/s42729-022-01035-z" target="_blank" rel="noopener">Efficacy of Different Endophytic Bacterial Strains in Enhancing Growth, Yield and Nutrient Content of <i>Linum usitatissimum</i> <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Bio-inoculants</p></div></li>
-      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.30848/pjb2022-3(40)" target="_blank" rel="noopener">Simulating the Growth and Yield of Peanut Cultivars Using CROPGRO-Peanut DSSAT <span aria-hidden="true">↗</span></a></h3><p class="meta">Journal article · Crop modelling (DSSAT)</p></div></li>
-      <li class="pub"><div class="year">2022</div><div><h3><a class="pub-link" href="https://doi.org/10.1201/9781003283607-7" target="_blank" rel="noopener">Social Distancing and Quarantine as COVID-19 Control Remedy<span class="tag">Book chapter</span> <span aria-hidden="true">↗</span></a></h3><p class="meta">Book chapter</p></div></li>
-      <li class="pub"><div class="year">2021</div><div><h3><a class="pub-link" href="https://doi.org/10.30534/ijatcse/2021/1061032021" target="_blank" rel="noopener">Understanding Agricultural Systems Modeling: A Review <span aria-hidden="true">↗</span></a></h3><p class="meta">Review article · Agricultural systems modelling</p></div></li>
-    </ol>
-    <p style="color:var(--muted);margin-top:18px">Full citation record on <a href="https://scholar.google.com/citations?user=18ga8CQAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5167-4441" target="_blank" rel="noopener">ORCID</a>.</p>
   </div>
 </section>
 
@@ -314,6 +347,31 @@ img{max-width:100%;height:auto}
   </div>
 </section>
 
+<section id="contact" aria-labelledby="contact-h" style="padding-top:8px">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2 id="contact-h">Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Research enquiries &amp; collaboration</h3>
+        <p>For questions about my research, publications or possible collaboration, please send a message using the form.</p>
+        <p><b>Email</b><br><a href="mailto:adeelahmad772@gmail.com">adeelahmad772@gmail.com</a></p>
+        <p><b>Affiliation</b><br>Agronomic Research Station, Farooqabad<br>Ayub Agricultural Research Institute, Faisalabad, Punjab, Pakistan</p>
+      </div>
+      <form class="contact-form" id="contact-form" action="mailto:adeelahmad772@gmail.com" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" type="text" required></div>
+        <div class="field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required></textarea></div>
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="form-note">This static website has no message server, so the button opens your email app with the message addressed to me. Please press send there to deliver it.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="outreach">
@@ -353,6 +411,16 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
       document.body.removeChild(ta); done();
     }
   });
+});
+
+document.getElementById('contact-form').addEventListener('submit', function(event){
+  event.preventDefault();
+  var name=document.getElementById('contact-name').value.trim();
+  var email=document.getElementById('contact-email').value.trim();
+  var subject=document.getElementById('contact-subject').value.trim();
+  var message=document.getElementById('contact-message').value.trim();
+  var body='Name: '+name+'\nEmail: '+email+'\n\n'+message;
+  window.location.href='mailto:adeelahmad772@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 </script>
 </body>
